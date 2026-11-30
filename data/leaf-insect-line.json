@@ -4,7 +4,7 @@
     {
       "id": "leafling",
       "name": "Leafling",
-      "dex": 10,
+      "dex": 1,
       "types": [
         "Bug",
         "Grass"
@@ -25,7 +25,7 @@
     {
       "id": "leafraider",
       "name": "Leafraider",
-      "dex": 11,
+      "dex": 2,
       "types": [
         "Bug",
         "Grass"
@@ -46,7 +46,7 @@
     {
       "id": "mantileaf",
       "name": "Mantileaf",
-      "dex": 12,
+      "dex": 3,
       "types": [
         "Bug",
         "Grass"
