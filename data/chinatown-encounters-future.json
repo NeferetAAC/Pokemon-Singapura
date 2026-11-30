@@ -1,0 +1,37 @@
+{
+  "chinatown": {
+    "normal": [
+      {
+        "species": "Drumlion",
+        "form": "Red",
+        "weight": 70,
+        "minLevel": 15,
+        "maxLevel": 18
+      },
+      {
+        "species": "Drumlion",
+        "form": "Gold",
+        "weight": 22,
+        "minLevel": 15,
+        "maxLevel": 18
+      },
+      {
+        "species": "Drumlion",
+        "form": "Jade",
+        "weight": 8,
+        "minLevel": 16,
+        "maxLevel": 19
+      }
+    ],
+    "festivalExclusive": [
+      {
+        "species": "Drumlion",
+        "form": "Moonlit",
+        "weight": 1,
+        "minLevel": 20,
+        "maxLevel": 22,
+        "requiresFlag": "chinatown_moonlit_festival"
+      }
+    ]
+  }
+}

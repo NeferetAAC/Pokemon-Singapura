@@ -69,14 +69,15 @@ const speciesData={
   Mynip:{type:["Normal","Flying"],sprite:0,sheet:"regional",evolvesAt:18,next:"Mynara",dex:13},
   Mynara:{type:["Normal","Flying"],sprite:1,sheet:"regional",evolvesAt:36,next:"Mynarch",dex:14},
   Mynarch:{type:["Dark","Flying"],sprite:2,sheet:"regional",dex:15},
-  Zapupai:{type:["Electric"],sprite:3,sheet:"regional",dex:16}
+  Zapupai:{type:["Electric"],sprite:3,sheet:"regional",dex:16},
+  Drumlion:{type:["Fairy","Fighting"],sprite:0,sheet:"drumlion",dex:31,forms:["Red","Gold","Jade","Moonlit"]}
 };
-function addSprite(name){
+function addSprite(name,form="Red"){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(species.sheet==="drumlion"){div.classList.add("drumlion-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" costume sprite");}else if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){
@@ -96,14 +97,15 @@ function randomWildEncounter(){
   for(const item of options){roll-=item.weight;if(roll<0){choice=item;break}}
   const level=choice.minLevel+Math.floor(Math.random()*(choice.maxLevel-choice.minLevel+1));
   const maxHp=10+level*2;
-  return {name:choice.species,hp:maxHp,maxHp,level};
+  return {name:choice.species,form:choice.form||"Red",hp:maxHp,maxHp,level};
 }
 function battle(gym=false){
   if(!state.team.length)return;
   const enemy=gym?{name:"Leafraider",hp:23,maxHp:23,level:9}:randomWildEncounter();
   let hp=enemy.hp;
   function turn(){
-    const message=(gym?"Gym Leader Maya sent out ":"A wild ")+enemy.name+" appeared! Lv. "+enemy.level+
+    const displayName=enemy.name==="Drumlion"?(enemy.form+" "+enemy.name):enemy.name;
+    const message=(gym?"Gym Leader Maya sent out ":"A wild ")+displayName+" appeared! Lv. "+enemy.level+
       " · HP "+Math.max(0,hp)+"/"+enemy.maxHp+" | "+state.team[0].name+" HP "+state.team[0].hp+"/"+state.team[0].maxHp;
     const choices=[
       {label:"Tackle",run:()=>{
@@ -118,15 +120,15 @@ function battle(gym=false){
     if(!gym&&state.team.length<6)choices.splice(1,0,{label:"Throw Poké Ball",run:()=>{
       const chance=Math.min(.88,.45+(1-hp/enemy.maxHp)*.48);
       if(Math.random()<chance){
-        state.team.push({name:enemy.name,type:(speciesData[enemy.name]?.type||["Normal"]).join("/"),level:enemy.level,hp:enemy.maxHp,maxHp:enemy.maxHp});
+        state.team.push({name:enemy.name,form:enemy.form||"Red",type:(speciesData[enemy.name]?.type||["Normal"]).join("/"),level:enemy.level,hp:enemy.maxHp,maxHp:enemy.maxHp});
         uiUpdate();save();
         show("Caught!",enemy.name+" joined your party!");
-        addSprite(enemy.name);
+        addSprite(enemy.name,enemy.form);
       }else{state.team[0].hp=Math.max(1,state.team[0].hp-2);uiUpdate();show("Oh no!","The Pokémon broke free!",[{label:"Continue",run:turn}]);addSprite(enemy.name)}
     }});
     show(gym?"Ubin Gym Battle":"Wild Pokémon!",message,choices);
-    addSprite(enemy.name);
-    if(speciesData[state.team[0]?.name])addSprite(state.team[0].name);
+    addSprite(enemy.name,enemy.form);
+    if(speciesData[state.team[0]?.name])addSprite(state.team[0].name,state.team[0].form);
   }
   turn();
 }

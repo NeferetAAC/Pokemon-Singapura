@@ -1,0 +1,64 @@
+{
+  "region": "Singapura",
+  "dex": 31,
+  "name": "Drumlion",
+  "category": "Lion Dance Costume Pokémon",
+  "types": [
+    "Fairy",
+    "Fighting"
+  ],
+  "evolution": null,
+  "stage": "single",
+  "description": "A playful little creature that wears a lion-dance costume. It hides beneath the elaborate lion head when shy and dances to startle opponents.",
+  "inspiration": "A Pokémon underneath and wearing a traditional Chinese lion-dance costume, not a living costume.",
+  "abilities": [
+    "Dancer",
+    "Intimidate"
+  ],
+  "sprite": {
+    "sheet": "assets/pokemon/drumlion-forms.png",
+    "frameWidth": 48,
+    "frameHeight": 48,
+    "displayWidth": 144,
+    "displayHeight": 144
+  },
+  "forms": [
+    {
+      "id": "red",
+      "name": "Red",
+      "spriteIndex": 0,
+      "rarity": "common",
+      "theme": "Traditional red-and-gold costume",
+      "availability": "Chinatown"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "spriteIndex": 1,
+      "rarity": "uncommon",
+      "theme": "Prosperity costume, gold with blue trim",
+      "availability": "Chinatown"
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "spriteIndex": 2,
+      "rarity": "rare",
+      "theme": "Green costume with jade ornaments",
+      "availability": "Chinatown"
+    },
+    {
+      "id": "moonlit",
+      "name": "Moonlit",
+      "spriteIndex": 3,
+      "rarity": "festival-only",
+      "theme": "White-and-blue ceremonial lion costume with glowing markings",
+      "availability": "Special future Chinatown festival event",
+      "special": {
+        "eventRequired": true,
+        "eventFlag": "chinatown_moonlit_festival",
+        "encounterOnly": true
+      }
+    }
+  ]
+}

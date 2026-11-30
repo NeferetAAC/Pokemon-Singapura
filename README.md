@@ -27,3 +27,7 @@ The art and creatures here are concept/prototype content. Pokémon and related n
 - #016 Zapupai (single-stage Electric squirrel)
 - Sprite assets: `assets/pokemon/regional-013-016.png`, four 64×64 transparent sprites in a row.
 - Wild encounter weights: `data/encounters.json`, editable separately for each route.
+
+## #031 Drumlion — lion-dance costume Pokémon
+
+Drumlion is a **single-stage Fairy/Fighting** Pokémon: a shy little creature **wearing** a lion-dance head and costume, not the costume itself. Its four alternate costumes use one transparent sprite sheet (`assets/pokemon/drumlion-forms.png`): Red (standard), Gold (uncommon), Jade (rare) and Moonlit (special). See `data/drumlion.json` for form details. Form labels persist on caught Pokémon, and the sprite renderer supports them. `data/chinatown-encounters-future.json` defines **planned** Chinatown rarity and Moonlit's festival flag; Chinatown and its festival event have not yet been built, so those encounters are not yet active.

@@ -24,3 +24,6 @@
 
 /* Singapura regional bird and Electric mascot: 4 frames of 64×64 PNG pixel art. */
 .battle-sprite.regional-sprite{width:128px;height:128px;background-image:url("../assets/pokemon/regional-013-016.png");background-size:512px 128px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(117,108,164,.08)}
+
+/* Drumlion (#031): four lion-dance costumes, 48×48 frames displayed at 3×. */
+.battle-sprite.drumlion-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/drumlion-forms.png");background-size:576px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(235,178,68,.07)}
