@@ -1,0 +1,22 @@
+{
+  "region": "Singapura",
+  "category": "Electric mascot",
+  "species": [
+    {
+      "id": "zapupai",
+      "dex": 16,
+      "name": "Zapupai",
+      "types": [
+        "Electric"
+      ],
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/regional-013-016.png",
+        "index": 3,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "A lively squirrel that stores static electricity in its lightning-patterned tail."
+    }
+  ]
+}

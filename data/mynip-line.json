@@ -1,0 +1,63 @@
+{
+  "region": "Singapura",
+  "category": "Regional bird",
+  "species": [
+    {
+      "id": "mynip",
+      "dex": 13,
+      "name": "Mynip",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "evolution": {
+        "level": 18,
+        "into": "mynara"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/regional-013-016.png",
+        "index": 0,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "A chatty young myna that gathers around village trails and mimics short sounds."
+    },
+    {
+      "id": "mynara",
+      "dex": 14,
+      "name": "Mynara",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "evolution": {
+        "level": 36,
+        "into": "mynarch"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/regional-013-016.png",
+        "index": 1,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "Its sharp calls carry over the forest canopy; it is exceptionally alert."
+    },
+    {
+      "id": "mynarch",
+      "dex": 15,
+      "name": "Mynarch",
+      "types": [
+        "Dark",
+        "Flying"
+      ],
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/regional-013-016.png",
+        "index": 2,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "A commanding myna whose golden crest and sweeping wings intimidate rivals."
+    }
+  ]
+}

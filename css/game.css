@@ -21,3 +21,6 @@
 
 /* Water starter family · Otterip / Otteraf / Otterion */
 .battle-sprite.otterip-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/otterip-game-sheet.png");background-size:432px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(77,160,204,.1)}
+
+/* Singapura regional bird and Electric mascot: 4 frames of 64×64 PNG pixel art. */
+.battle-sprite.regional-sprite{width:128px;height:128px;background-image:url("../assets/pokemon/regional-013-016.png");background-size:512px 128px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(117,108,164,.08)}

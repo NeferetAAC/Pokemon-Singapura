@@ -3,7 +3,7 @@ const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");ctx.ima
 const dialog=document.getElementById("dialog");
 const ui={location:document.getElementById("location"),objective:document.getElementById("objective"),party:document.getElementById("party"),badge:document.getElementById("badge"),ferry:document.getElementById("ferry")};
 const mapFiles=["ubin-village","route-01","ubin-forest","route-02","granite-quarry","route-03","chek-jawa","route-04","abandoned-kampung","ubin-jetty","player-house","professor-lab","pokemon-center","pokemon-mart","ubin-gym"];
-let maps={},current=null,keys=new Set(),step=0,grassSteps=0,lastTick=0,camX=0,camY=0,modal=false;
+let maps={},encounters={},current=null,keys=new Set(),step=0,grassSteps=0,lastTick=0,camX=0,camY=0,modal=false;
 let state={map:"ubin-village",x:14,y:17,gender:"boy",starter:null,team:[],badge:false,pass:false,flags:{}};
 const colors={grass:"#80b95f",path:"#e7cc91",water:"#318fbb",forest:"#438849",quarry:"#959595",wetland:"#64a29a",house:"#b48156",wood:"#bc8451",interior:"#d5ba8d",sand:"#ead292"};
 function rng(x,y,s=0){let n=Math.imul(x+1947,374761393)+Math.imul(y+671,668265263)+Math.imul(s+15,1274126177);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
@@ -65,14 +65,18 @@ const speciesData={
   Singaflare:{type:["Fire","Fighting"],sprite:2,sheet:"embcub",dex:6},
   Otterip:{type:["Water"],sprite:0,sheet:"otterip",evolvesAt:16,next:"Otteraf",dex:7},
   Otteraf:{type:["Water"],sprite:1,sheet:"otterip",evolvesAt:36,next:"Otterion",dex:8},
-  Otterion:{type:["Water","Psychic"],sprite:2,sheet:"otterip",dex:9}
+  Otterion:{type:["Water","Psychic"],sprite:2,sheet:"otterip",dex:9},
+  Mynip:{type:["Normal","Flying"],sprite:0,sheet:"regional",evolvesAt:18,next:"Mynara",dex:13},
+  Mynara:{type:["Normal","Flying"],sprite:1,sheet:"regional",evolvesAt:36,next:"Mynarch",dex:14},
+  Mynarch:{type:["Dark","Flying"],sprite:2,sheet:"regional",dex:15},
+  Zapupai:{type:["Electric"],sprite:3,sheet:"regional",dex:16}
 };
 function addSprite(name){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){
@@ -85,11 +89,18 @@ function gainExperience(){
   show(evolved?"Evolution!":"Victory!",evolved?previous+" evolved into "+p.name+"!":p.name+" grew to level "+p.level+"!");
   if(evolved)addSprite(p.name);
 }
+function randomWildEncounter(){
+  const options=encounters[state.map]||encounters["default"]||[{species:"Leafling",weight:1,minLevel:3,maxLevel:3}];
+  const total=options.reduce((sum,item)=>sum+item.weight,0);
+  let roll=Math.random()*total,choice=options[0];
+  for(const item of options){roll-=item.weight;if(roll<0){choice=item;break}}
+  const level=choice.minLevel+Math.floor(Math.random()*(choice.maxLevel-choice.minLevel+1));
+  const maxHp=10+level*2;
+  return {name:choice.species,hp:maxHp,maxHp,level};
+}
 function battle(gym=false){
   if(!state.team.length)return;
-  const enemy=gym?{name:"Leafraider",hp:23,maxHp:23,level:9}: 
-    (state.map==="ubin-forest"&&Math.random()<0.22?{name:"Leafraider",hp:24,maxHp:24,level:6}:
-    {name:"Leafling",hp:15,maxHp:15,level:3});
+  const enemy=gym?{name:"Leafraider",hp:23,maxHp:23,level:9}:randomWildEncounter();
   let hp=enemy.hp;
   function turn(){
     const message=(gym?"Gym Leader Maya sent out ":"A wild ")+enemy.name+" appeared! Lv. "+enemy.level+
@@ -107,7 +118,7 @@ function battle(gym=false){
     if(!gym&&state.team.length<6)choices.splice(1,0,{label:"Throw Poké Ball",run:()=>{
       const chance=Math.min(.88,.45+(1-hp/enemy.maxHp)*.48);
       if(Math.random()<chance){
-        state.team.push({name:enemy.name,type:"Bug/Grass",level:enemy.level,hp:enemy.maxHp,maxHp:enemy.maxHp});
+        state.team.push({name:enemy.name,type:(speciesData[enemy.name]?.type||["Normal"]).join("/"),level:enemy.level,hp:enemy.maxHp,maxHp:enemy.maxHp});
         uiUpdate();save();
         show("Caught!",enemy.name+" joined your party!");
         addSprite(enemy.name);
@@ -122,5 +133,5 @@ function battle(gym=false){
 function checkExit(){for(const exit of current.exits||[]){if(state.x>=exit.x&&state.x<exit.x+(exit.w||1)&&state.y>=exit.y&&state.y<exit.y+(exit.h||1)){enter(exit.to,exit.spawn[0],exit.spawn[1]);return true}}return false}
 function tick(time){if(modal||!current)return;let delay=keys.has("Shift")?90:145;if(time-lastTick<delay)return;const direction=[["ArrowUp",0,-1],["w",0,-1],["ArrowDown",0,1],["s",0,1],["ArrowLeft",-1,0],["a",-1,0],["ArrowRight",1,0],["d",1,0]].find(([key])=>keys.has(key));if(!direction)return;lastTick=time;let nx=state.x+direction[1],ny=state.y+direction[2];if(passable(nx,ny)){state.x=nx;state.y=ny;step++;if(checkExit())return;if(tileAt(current,nx,ny)==="t"&&state.team.length){grassSteps++;if(grassSteps>=3&&Math.random()<0.24){grassSteps=0;battle(false)}}}}
 function bind(){document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(modal){if(e.key==="Escape"){close()}return}if(["e","E","Enter"," "].includes(e.key)){interact();return}keys.add(e.key.length===1?e.key.toLowerCase():e.key)});document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));document.getElementById("save").onclick=save;document.getElementById("reset").onclick=()=>show("New adventure?","Delete your saved progress and restart on Pulau Ubin?",[{label:"Restart",run:()=>{localStorage.removeItem("singapura-save-v1");location.reload()}},{label:"Cancel",run:()=>{}}]);window.addEventListener("blur",()=>keys.clear())}
-async function init(){try{await Promise.all(mapFiles.map(async id=>{let r=await fetch("maps/pulau-ubin/"+id+".json");if(!r.ok)throw new Error("Missing map "+id);let m=await r.json();maps[m.id]=m}));let saved=localStorage.getItem("singapura-save-v1");if(saved){try{state={...state,...JSON.parse(saved)}}catch{}}current=maps[state.map]||maps["ubin-village"];bind();uiUpdate();requestAnimationFrame(draw);setInterval(()=>tick(performance.now()),30);if(!saved)show("Welcome to Pulau Ubin","Choose your trainer to begin exploring our Singapura region.",[{label:"Male trainer",run:()=>{state.gender="boy";toast("Explore Ubin Village and visit the professor.")}},{label:"Female trainer",run:()=>{state.gender="girl";toast("Explore Ubin Village and visit the professor.")}}]);}catch(e){document.getElementById("hint").textContent="Loading error: "+e.message+" — run through a local web server or GitHub Pages.";console.error(e)}}
+async function init(){try{await Promise.all(mapFiles.map(async id=>{let r=await fetch("maps/pulau-ubin/"+id+".json");if(!r.ok)throw new Error("Missing map "+id);let m=await r.json();maps[m.id]=m}));const response=await fetch("data/encounters.json");if(!response.ok)throw new Error("Missing encounter tables");encounters=await response.json();let saved=localStorage.getItem("singapura-save-v1");if(saved){try{state={...state,...JSON.parse(saved)}}catch{}}current=maps[state.map]||maps["ubin-village"];bind();uiUpdate();requestAnimationFrame(draw);setInterval(()=>tick(performance.now()),30);if(!saved)show("Welcome to Pulau Ubin","Choose your trainer to begin exploring our Singapura region.",[{label:"Male trainer",run:()=>{state.gender="boy";toast("Explore Ubin Village and visit the professor.")}},{label:"Female trainer",run:()=>{state.gender="girl";toast("Explore Ubin Village and visit the professor.")}}]);}catch(e){document.getElementById("hint").textContent="Loading error: "+e.message+" — run through a local web server or GitHub Pages.";console.error(e)}}
 init();

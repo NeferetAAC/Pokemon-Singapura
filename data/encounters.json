@@ -1,0 +1,160 @@
+{
+  "default": [
+    {
+      "species": "Leafling",
+      "weight": 60,
+      "minLevel": 2,
+      "maxLevel": 4
+    },
+    {
+      "species": "Mynip",
+      "weight": 30,
+      "minLevel": 2,
+      "maxLevel": 4
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 3,
+      "maxLevel": 5
+    }
+  ],
+  "route-01": [
+    {
+      "species": "Mynip",
+      "weight": 55,
+      "minLevel": 2,
+      "maxLevel": 4
+    },
+    {
+      "species": "Leafling",
+      "weight": 35,
+      "minLevel": 2,
+      "maxLevel": 4
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 3,
+      "maxLevel": 5
+    }
+  ],
+  "ubin-forest": [
+    {
+      "species": "Leafling",
+      "weight": 50,
+      "minLevel": 3,
+      "maxLevel": 6
+    },
+    {
+      "species": "Mynip",
+      "weight": 25,
+      "minLevel": 3,
+      "maxLevel": 5
+    },
+    {
+      "species": "Leafraider",
+      "weight": 15,
+      "minLevel": 5,
+      "maxLevel": 7
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 4,
+      "maxLevel": 6
+    }
+  ],
+  "route-02": [
+    {
+      "species": "Mynip",
+      "weight": 40,
+      "minLevel": 4,
+      "maxLevel": 6
+    },
+    {
+      "species": "Leafling",
+      "weight": 30,
+      "minLevel": 4,
+      "maxLevel": 6
+    },
+    {
+      "species": "Mynara",
+      "weight": 20,
+      "minLevel": 6,
+      "maxLevel": 8
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 5,
+      "maxLevel": 7
+    }
+  ],
+  "route-03": [
+    {
+      "species": "Mynip",
+      "weight": 35,
+      "minLevel": 4,
+      "maxLevel": 7
+    },
+    {
+      "species": "Mynara",
+      "weight": 25,
+      "minLevel": 6,
+      "maxLevel": 8
+    },
+    {
+      "species": "Leafling",
+      "weight": 30,
+      "minLevel": 4,
+      "maxLevel": 6
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 5,
+      "maxLevel": 7
+    }
+  ],
+  "route-04": [
+    {
+      "species": "Mynip",
+      "weight": 65,
+      "minLevel": 3,
+      "maxLevel": 5
+    },
+    {
+      "species": "Leafling",
+      "weight": 25,
+      "minLevel": 3,
+      "maxLevel": 5
+    },
+    {
+      "species": "Zapupai",
+      "weight": 10,
+      "minLevel": 4,
+      "maxLevel": 6
+    }
+  ],
+  "abandoned-kampung": [
+    {
+      "species": "Mynip",
+      "weight": 45,
+      "minLevel": 4,
+      "maxLevel": 7
+    },
+    {
+      "species": "Leafling",
+      "weight": 40,
+      "minLevel": 4,
+      "maxLevel": 7
+    },
+    {
+      "species": "Zapupai",
+      "weight": 15,
+      "minLevel": 5,
+      "maxLevel": 7
+    }
+  ]
+}

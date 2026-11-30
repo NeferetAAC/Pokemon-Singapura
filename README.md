@@ -20,3 +20,10 @@ Open the deployed `index.html` in a modern browser, or serve this folder locally
 Game data is stored in `maps/pulau-ubin/`. It uses a simple documented grid format, 32×32 logical tiles, designed for editing or eventual Tiled migration.
 
 The art and creatures here are concept/prototype content. Pokémon and related names are trademarks of their respective owners; this is not affiliated with or endorsed by Nintendo, Game Freak, or The Pokémon Company.
+
+## New regional wildlife (prototype)
+
+- #013 Mynip → #014 Mynara (Lv. 18) → #015 Mynarch (Lv. 36)
+- #016 Zapupai (single-stage Electric squirrel)
+- Sprite assets: `assets/pokemon/regional-013-016.png`, four 64×64 transparent sprites in a row.
+- Wild encounter weights: `data/encounters.json`, editable separately for each route.
