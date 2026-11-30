@@ -4,7 +4,7 @@
     {
       "id": "leafling",
       "name": "Leafling",
-      "dex": 1,
+      "dex": 10,
       "types": [
         "Bug",
         "Grass"
@@ -19,13 +19,14 @@
         "sheet": "assets/pokemon/leafling-line.png",
         "index": 0,
         "tileWidth": 80,
-        "tileHeight": 80
+        "tileHeight": 80,
+        "png": "assets/pokemon/010-leafling.png"
       }
     },
     {
       "id": "leafraider",
       "name": "Leafraider",
-      "dex": 2,
+      "dex": 11,
       "types": [
         "Bug",
         "Grass"
@@ -40,13 +41,14 @@
         "sheet": "assets/pokemon/leafling-line.png",
         "index": 1,
         "tileWidth": 80,
-        "tileHeight": 80
+        "tileHeight": 80,
+        "png": "assets/pokemon/011-leafraider.png"
       }
     },
     {
       "id": "mantileaf",
       "name": "Mantileaf",
-      "dex": 3,
+      "dex": 12,
       "types": [
         "Bug",
         "Grass"
@@ -58,7 +60,8 @@
         "sheet": "assets/pokemon/leafling-line.png",
         "index": 2,
         "tileWidth": 80,
-        "tileHeight": 80
+        "tileHeight": 80,
+        "png": "assets/pokemon/012-mantileaf.png"
       }
     }
   ],
