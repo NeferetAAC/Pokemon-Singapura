@@ -45,7 +45,7 @@ function toast(message){document.getElementById("hint").textContent=message;setT
 function show(title,message,buttons=[]){modal=true;dialog.hidden=false;const win=document.createElement("div");win.className="window";const h=document.createElement("h2");h.textContent=title;win.append(h);const p=document.createElement("p");p.textContent=message;win.append(p);const choices=document.createElement("div");choices.className="choices";buttons.forEach(b=>{const btn=document.createElement("button");btn.textContent=b.label;btn.onclick=()=>{close();b.run()};choices.append(btn)});if(!buttons.length){const btn=document.createElement("button");btn.textContent="Continue";btn.onclick=close;choices.append(btn)}win.append(choices);dialog.replaceChildren(win)}
 function close(){modal=false;dialog.hidden=true;canvas.focus()}
 function chooseStarter(){if(state.starter){show("Professor Liyana","Your "+state.starter+" looks happy! Explore the island, then visit the Bug Gym.");return}show("Professor Liyana","Welcome to Pulau Ubin! Which original Singapura Pokémon will be your first partner?",[{label:"Geckip · Grass",run:()=>starter("Geckip","Grass")},{label:"Embcub · Fire",run:()=>starter("Embcub","Fire")},{label:"Otterip · Water",run:()=>starter("Otterip","Water")}])}
-function starter(name,type){state.starter=name;state.team=[{name,type,level:5,maxHp:24,hp:24}];uiUpdate();save();show("A new partner!","You received "+name+"! This is a prototype companion; its full sprites, moves and evolution are coming later.")}
+function starter(name,type){state.starter=name;state.team=[{name,type,level:5,maxHp:24,hp:24}];uiUpdate();save();show("A new partner!","You received "+name+"! Your Singapura adventure begins!");addSprite(name)}
 function enter(map,x,y){state.map=map;state.x=x;state.y=y;current=maps[map];uiUpdate();toast("Entered "+current.name)}
 function interact(){let possibilities=(current.objects||[]).filter(o=>Math.abs(o.x-state.x)+Math.abs(o.y-state.y)<=2);for(let o of possibilities){if(o.kind==="npc"){if(o.action==="professor")chooseStarter();else show(o.name||"Villager",o.text||"Welcome to Pulau Ubin!");return}if(o.kind==="sign"){show("Information",o.text||current.name);return}}
 if(current.id==="professor-lab"){chooseStarter();return}
@@ -56,14 +56,17 @@ if(current.id==="ubin-jetty"){if(state.pass)show("Ferry Captain","Congratulation
 const speciesData={
   Leafling:{type:["Bug","Grass"],sprite:0,evolvesAt:16,next:"Leafraider"},
   Leafraider:{type:["Bug","Grass"],sprite:1,evolvesAt:32,next:"Mantileaf"},
-  Mantileaf:{type:["Bug","Grass"],sprite:2}
+  Mantileaf:{type:["Bug","Grass"],sprite:2},
+  Geckip:{type:["Grass"],sprite:0,sheet:"geckip",evolvesAt:16,next:"Geckleaf",dex:1},
+  Geckleaf:{type:["Grass"],sprite:1,sheet:"geckip",evolvesAt:36,next:"Canopgecko",dex:2},
+  Canopgecko:{type:["Grass","Dragon"],sprite:2,sheet:"geckip",dex:3}
 };
 function addSprite(name){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  div.style.backgroundPosition=(-species.sprite*176)+"px 0px";
+  if(species.sheet==="geckip"){div.classList.add("gecko-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){
@@ -106,6 +109,7 @@ function battle(gym=false){
     }});
     show(gym?"Ubin Gym Battle":"Wild Pokémon!",message,choices);
     addSprite(enemy.name);
+    if(speciesData[state.team[0]?.name])addSprite(state.team[0].name);
   }
   turn();
 }

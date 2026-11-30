@@ -1,0 +1,61 @@
+{
+  "region": "Singapura",
+  "category": "Grass starter",
+  "species": [
+    {
+      "id": "geckip",
+      "dex": 1,
+      "name": "Geckip",
+      "types": [
+        "Grass"
+      ],
+      "evolution": {
+        "level": 16,
+        "into": "geckleaf"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/geckip-game-sheet.png",
+        "index": 0,
+        "frameWidth": 48,
+        "frameHeight": 48
+      },
+      "description": "A cheerful tropical gecko that uses its leaf-shaped tail to hide among ferns."
+    },
+    {
+      "id": "geckleaf",
+      "dex": 2,
+      "name": "Geckleaf",
+      "types": [
+        "Grass"
+      ],
+      "evolution": {
+        "level": 36,
+        "into": "canopgecko"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/geckip-game-sheet.png",
+        "index": 1,
+        "frameWidth": 48,
+        "frameHeight": 48
+      },
+      "description": "An agile forest gecko with long leaflike fins and a sweeping tail."
+    },
+    {
+      "id": "canopgecko",
+      "dex": 3,
+      "name": "Canopgecko",
+      "types": [
+        "Grass",
+        "Dragon"
+      ],
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/geckip-game-sheet.png",
+        "index": 2,
+        "frameWidth": 48,
+        "frameHeight": 48
+      },
+      "description": "A majestic canopy guardian with ornate leafy sails and a hibiscus blossom."
+    }
+  ]
+}
