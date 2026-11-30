@@ -1,0 +1,66 @@
+{
+  "region": "Singapura",
+  "species": [
+    {
+      "id": "leafling",
+      "name": "Leafling",
+      "dex": 10,
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "category": "Leaf Insect Pokémon",
+      "description": "A small insect that hides beneath tropical leaves around Pulau Ubin.",
+      "evolution": {
+        "level": 16,
+        "into": "leafraider"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/leafling-line.png",
+        "index": 0,
+        "tileWidth": 80,
+        "tileHeight": 80
+      }
+    },
+    {
+      "id": "leafraider",
+      "name": "Leafraider",
+      "dex": 11,
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "category": "Camouflage Pokémon",
+      "description": "Its leaflike wings conceal its movements as it stalks the rainforest floor.",
+      "evolution": {
+        "level": 32,
+        "into": "mantileaf"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/leafling-line.png",
+        "index": 1,
+        "tileWidth": 80,
+        "tileHeight": 80
+      }
+    },
+    {
+      "id": "mantileaf",
+      "name": "Mantileaf",
+      "dex": 12,
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "category": "Canopy Guardian Pokémon",
+      "description": "It protects its forest territory with sweeping, blade-shaped leaves.",
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/leafling-line.png",
+        "index": 2,
+        "tileWidth": 80,
+        "tileHeight": 80
+      }
+    }
+  ],
+  "notice": "Early prototype creature records; full stats, moves, and battle balancing remain under development."
+}
