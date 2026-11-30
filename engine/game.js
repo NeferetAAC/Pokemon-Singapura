@@ -53,7 +53,62 @@ if(current.id==="pokemon-center"){if(state.team.length){state.team.forEach(p=>p.
 if(current.id==="pokemon-mart"){show("Village Poké Mart","Welcome! This rural shop is being stocked. Inventory and buying will be available in a later build.");return}
 if(current.id==="ubin-gym"){if(!state.starter){show("Gym Reception","Please visit the professor and receive a Pokémon before challenging our leader.");return}if(state.badge){show("Gym Leader Maya","You already earned the Kampung Badge. Keep exploring!");return}show("Gym Leader Maya","Our Bug Gym is a preview battle. Ready to challenge my training Pokémon?",[{label:"Battle!",run:()=>battle(true)},{label:"Not yet",run:()=>{}}]);return}
 if(current.id==="ubin-jetty"){if(state.pass)show("Ferry Captain","Congratulations! Mainland ferry travel unlocks the next chapter, which is still under construction.");else show("Ferry Captain","Sorry lah, you need the Kampung Badge before I can issue a Mainland Ferry Pass.");return}}
-function battle(gym=false){if(!state.team.length)return;const enemy=gym?{name:"Ubin Beetle",hp:20,maxHp:20,level:9}:{name:"Wild Leafbug",hp:14,maxHp:14,level:3};let hp=enemy.hp;function turn(){show(gym?"Ubin Gym Battle":"Wild Pokémon!",enemy.name+" Lv."+enemy.level+" · HP "+Math.max(0,hp)+"/"+enemy.maxHp+" | "+state.team[0].name+" HP "+state.team[0].hp+"/"+state.team[0].maxHp,[{label:"Tackle",run:()=>{hp-=9;if(hp<=0){if(gym){state.badge=true;state.pass=true;uiUpdate();save();show("Kampung Badge earned!","You defeated Maya! Received the Kampung Badge and Mainland Ferry Pass. Your Pulau Ubin adventure can now continue!")}else{state.team[0].level++;state.team[0].maxHp+=2;state.team[0].hp=state.team[0].maxHp;uiUpdate();show("Victory!","Your Pokémon gained a level!")}}else{state.team[0].hp=Math.max(1,state.team[0].hp-3);turn()}}},{label:"Run",run:()=>{if(gym)show("Gym Leader Maya","Come back when you're ready!");else toast("Got away safely.")}}])}turn()}
+const speciesData={
+  Leafling:{type:["Bug","Grass"],sprite:0,evolvesAt:16,next:"Leafraider"},
+  Leafraider:{type:["Bug","Grass"],sprite:1,evolvesAt:32,next:"Mantileaf"},
+  Mantileaf:{type:["Bug","Grass"],sprite:2}
+};
+function addSprite(name){
+  const species=speciesData[name];if(!species)return;
+  const win=dialog.querySelector(".window");if(!win)return;
+  const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
+  div.setAttribute("aria-label",name+" battle sprite");
+  div.style.backgroundPosition=(-species.sprite*176)+"px 0px";
+  win.querySelector("h2").after(div);
+}
+function gainExperience(){
+  const p=state.team[0];if(!p)return;
+  p.level++;p.maxHp+=2;p.hp=p.maxHp;
+  const form=speciesData[p.name];
+  let evolved=false,previous=p.name;
+  if(form?.evolvesAt&&p.level>=form.evolvesAt){p.name=form.next;evolved=true}
+  uiUpdate();save();
+  show(evolved?"Evolution!":"Victory!",evolved?previous+" evolved into "+p.name+"!":p.name+" grew to level "+p.level+"!");
+  if(evolved)addSprite(p.name);
+}
+function battle(gym=false){
+  if(!state.team.length)return;
+  const enemy=gym?{name:"Leafraider",hp:23,maxHp:23,level:9}: 
+    (state.map==="ubin-forest"&&Math.random()<0.22?{name:"Leafraider",hp:24,maxHp:24,level:6}:
+    {name:"Leafling",hp:15,maxHp:15,level:3});
+  let hp=enemy.hp;
+  function turn(){
+    const message=(gym?"Gym Leader Maya sent out ":"A wild ")+enemy.name+" appeared! Lv. "+enemy.level+
+      " · HP "+Math.max(0,hp)+"/"+enemy.maxHp+" | "+state.team[0].name+" HP "+state.team[0].hp+"/"+state.team[0].maxHp;
+    const choices=[
+      {label:"Tackle",run:()=>{
+        hp=Math.max(0,hp-8);
+        if(hp===0){
+          if(gym){state.badge=true;state.pass=true;uiUpdate();save();show("Kampung Badge earned!","You beat Maya's Leafraider! Received the Kampung Badge and Mainland Ferry Pass.")}
+          else gainExperience();
+        }else{state.team[0].hp=Math.max(1,state.team[0].hp-3);uiUpdate();turn()}
+      }},
+      {label:"Run",run:()=>{if(gym)show("Gym Leader Maya","Come back when you're ready!");else toast("Got away safely.")}}
+    ];
+    if(!gym&&state.team.length<6)choices.splice(1,0,{label:"Throw Poké Ball",run:()=>{
+      const chance=Math.min(.88,.45+(1-hp/enemy.maxHp)*.48);
+      if(Math.random()<chance){
+        state.team.push({name:enemy.name,type:"Bug/Grass",level:enemy.level,hp:enemy.maxHp,maxHp:enemy.maxHp});
+        uiUpdate();save();
+        show("Caught!",enemy.name+" joined your party!");
+        addSprite(enemy.name);
+      }else{state.team[0].hp=Math.max(1,state.team[0].hp-2);uiUpdate();show("Oh no!","The Pokémon broke free!",[{label:"Continue",run:turn}]);addSprite(enemy.name)}
+    }});
+    show(gym?"Ubin Gym Battle":"Wild Pokémon!",message,choices);
+    addSprite(enemy.name);
+  }
+  turn();
+}
 function checkExit(){for(const exit of current.exits||[]){if(state.x>=exit.x&&state.x<exit.x+(exit.w||1)&&state.y>=exit.y&&state.y<exit.y+(exit.h||1)){enter(exit.to,exit.spawn[0],exit.spawn[1]);return true}}return false}
 function tick(time){if(modal||!current)return;let delay=keys.has("Shift")?90:145;if(time-lastTick<delay)return;const direction=[["ArrowUp",0,-1],["w",0,-1],["ArrowDown",0,1],["s",0,1],["ArrowLeft",-1,0],["a",-1,0],["ArrowRight",1,0],["d",1,0]].find(([key])=>keys.has(key));if(!direction)return;lastTick=time;let nx=state.x+direction[1],ny=state.y+direction[2];if(passable(nx,ny)){state.x=nx;state.y=ny;step++;if(checkExit())return;if(tileAt(current,nx,ny)==="t"&&state.team.length){grassSteps++;if(grassSteps>=3&&Math.random()<0.24){grassSteps=0;battle(false)}}}}
 function bind(){document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(modal){if(e.key==="Escape"){close()}return}if(["e","E","Enter"," "].includes(e.key)){interact();return}keys.add(e.key.length===1?e.key.toLowerCase():e.key)});document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));document.getElementById("save").onclick=save;document.getElementById("reset").onclick=()=>show("New adventure?","Delete your saved progress and restart on Pulau Ubin?",[{label:"Restart",run:()=>{localStorage.removeItem("singapura-save-v1");location.reload()}},{label:"Cancel",run:()=>{}}]);window.addEventListener("blur",()=>keys.clear())}
