@@ -1,0 +1,22 @@
+# Pokémon Singapura — Pulau Ubin prototype
+
+An original Singapore-inspired, single-player browser RPG prototype.
+
+## Play
+
+Open the deployed `index.html` in a modern browser, or serve this folder locally (for example, `python -m http.server 8000`). GitHub Pages deployment can be enabled in repository Settings → Pages using the `main` branch and root folder.
+
+**Controls:** Arrow keys/WASD to move, Shift to run, E/Enter/Space to interact, Esc to close dialogue.
+
+## v0.1 scope
+
+- Custom procedural pixel-art rendering (no original Nintendo game tiles or sprites bundled)
+- Separate JSON maps for Ubin Village, Routes 1–4, Forest, Quarry, Chek Jawa, Abandoned Kampung, Jetty, and building interiors
+- Rural kampung-style Pokémon Centre and Poké Mart
+- Singapore-inspired playable characters
+- NPC dialogue, connected maps, starter selection, a small demonstration battle, save/load
+- First gym and ferry pass progression as an early prototype; not a finished full Pokémon game
+
+Game data is stored in `maps/pulau-ubin/`. It uses a simple documented grid format, 32×32 logical tiles, designed for editing or eventual Tiled migration.
+
+The art and creatures here are concept/prototype content. Pokémon and related names are trademarks of their respective owners; this is not affiliated with or endorsed by Nintendo, Game Freak, or The Pokémon Company.
