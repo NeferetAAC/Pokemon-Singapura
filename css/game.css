@@ -15,3 +15,6 @@
 
 /* Singapura starter: original 3-frame 48×48 sheet, upscaled for battles. */
 .battle-sprite.gecko-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/geckip-game-sheet.png");background-size:432px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(93,157,83,.09)}
+
+/* Fire starter family · Embcub / Emblion / Singaflare */
+.battle-sprite.embcub-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/embcub-game-sheet.png");background-size:432px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(235,144,69,.08)}

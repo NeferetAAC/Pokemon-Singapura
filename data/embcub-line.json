@@ -1,0 +1,61 @@
+{
+  "region": "Singapura",
+  "category": "Fire starter",
+  "species": [
+    {
+      "id": "embcub",
+      "dex": 4,
+      "name": "Embcub",
+      "types": [
+        "Fire"
+      ],
+      "evolution": {
+        "level": 16,
+        "into": "emblion"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/embcub-game-sheet.png",
+        "index": 0,
+        "frameWidth": 32,
+        "frameHeight": 32
+      },
+      "description": "A lively lion cub whose fiery mane flares up when it gets excited."
+    },
+    {
+      "id": "emblion",
+      "dex": 5,
+      "name": "Emblion",
+      "types": [
+        "Fire"
+      ],
+      "evolution": {
+        "level": 36,
+        "into": "singaflare"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/embcub-game-sheet.png",
+        "index": 1,
+        "frameWidth": 32,
+        "frameHeight": 32
+      },
+      "description": "An adolescent lion with a blazing tail and a spirited temperament."
+    },
+    {
+      "id": "singaflare",
+      "dex": 6,
+      "name": "Singaflare",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/embcub-game-sheet.png",
+        "index": 2,
+        "frameWidth": 32,
+        "frameHeight": 32
+      },
+      "description": "A proud lion guardian with a grand flame mane and traditional ornamental markings."
+    }
+  ]
+}

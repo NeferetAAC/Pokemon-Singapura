@@ -59,14 +59,17 @@ const speciesData={
   Mantileaf:{type:["Bug","Grass"],sprite:2},
   Geckip:{type:["Grass"],sprite:0,sheet:"geckip",evolvesAt:16,next:"Geckleaf",dex:1},
   Geckleaf:{type:["Grass"],sprite:1,sheet:"geckip",evolvesAt:36,next:"Canopgecko",dex:2},
-  Canopgecko:{type:["Grass","Dragon"],sprite:2,sheet:"geckip",dex:3}
+  Canopgecko:{type:["Grass","Dragon"],sprite:2,sheet:"geckip",dex:3},
+  Embcub:{type:["Fire"],sprite:0,sheet:"embcub",evolvesAt:16,next:"Emblion",dex:4},
+  Emblion:{type:["Fire"],sprite:1,sheet:"embcub",evolvesAt:36,next:"Singaflare",dex:5},
+  Singaflare:{type:["Fire","Fighting"],sprite:2,sheet:"embcub",dex:6}
 };
 function addSprite(name){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(species.sheet==="geckip"){div.classList.add("gecko-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(species.sheet==="geckip"||species.sheet==="embcub"){div.classList.add(species.sheet==="geckip"?"gecko-sprite":"embcub-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){
