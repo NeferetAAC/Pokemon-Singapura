@@ -1,0 +1,61 @@
+{
+  "region": "Singapura",
+  "category": "Water starter",
+  "species": [
+    {
+      "id": "otterip",
+      "dex": 7,
+      "name": "Otterip",
+      "types": [
+        "Water"
+      ],
+      "evolution": {
+        "level": 16,
+        "into": "otteraf"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/otterip-game-sheet.png",
+        "index": 0,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "An inquisitive river otter with a splash-shaped tail and a flower collar."
+    },
+    {
+      "id": "otteraf",
+      "dex": 8,
+      "name": "Otteraf",
+      "types": [
+        "Water"
+      ],
+      "evolution": {
+        "level": 36,
+        "into": "otterion"
+      },
+      "sprite": {
+        "sheet": "assets/pokemon/otterip-game-sheet.png",
+        "index": 1,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "Its flowing tail makes a foamy crest as it swims through the waterways."
+    },
+    {
+      "id": "otterion",
+      "dex": 9,
+      "name": "Otterion",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "evolution": null,
+      "sprite": {
+        "sheet": "assets/pokemon/otterip-game-sheet.png",
+        "index": 2,
+        "frameWidth": 64,
+        "frameHeight": 64
+      },
+      "description": "The serene guardian of coastal waterways, bearing a hibiscus mantle and a powerful wave tail."
+    }
+  ]
+}

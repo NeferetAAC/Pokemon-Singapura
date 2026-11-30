@@ -62,14 +62,17 @@ const speciesData={
   Canopgecko:{type:["Grass","Dragon"],sprite:2,sheet:"geckip",dex:3},
   Embcub:{type:["Fire"],sprite:0,sheet:"embcub",evolvesAt:16,next:"Emblion",dex:4},
   Emblion:{type:["Fire"],sprite:1,sheet:"embcub",evolvesAt:36,next:"Singaflare",dex:5},
-  Singaflare:{type:["Fire","Fighting"],sprite:2,sheet:"embcub",dex:6}
+  Singaflare:{type:["Fire","Fighting"],sprite:2,sheet:"embcub",dex:6},
+  Otterip:{type:["Water"],sprite:0,sheet:"otterip",evolvesAt:16,next:"Otteraf",dex:7},
+  Otteraf:{type:["Water"],sprite:1,sheet:"otterip",evolvesAt:36,next:"Otterion",dex:8},
+  Otterion:{type:["Water","Psychic"],sprite:2,sheet:"otterip",dex:9}
 };
 function addSprite(name){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(species.sheet==="geckip"||species.sheet==="embcub"){div.classList.add(species.sheet==="geckip"?"gecko-sprite":"embcub-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){

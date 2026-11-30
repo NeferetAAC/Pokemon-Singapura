@@ -18,3 +18,6 @@
 
 /* Fire starter family · Embcub / Emblion / Singaflare */
 .battle-sprite.embcub-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/embcub-game-sheet.png");background-size:432px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(235,144,69,.08)}
+
+/* Water starter family · Otterip / Otteraf / Otterion */
+.battle-sprite.otterip-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/otterip-game-sheet.png");background-size:432px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(77,160,204,.1)}
