@@ -20,7 +20,7 @@
         "index": 0,
         "tileWidth": 80,
         "tileHeight": 80,
-        "png": "assets/pokemon/010-leafling.png"
+        "svg": "assets/pokemon/010-leafling.svg"
       }
     },
     {
@@ -42,7 +42,7 @@
         "index": 1,
         "tileWidth": 80,
         "tileHeight": 80,
-        "png": "assets/pokemon/011-leafraider.png"
+        "svg": "assets/pokemon/011-leafraider.svg"
       }
     },
     {
@@ -61,7 +61,7 @@
         "index": 2,
         "tileWidth": 80,
         "tileHeight": 80,
-        "png": "assets/pokemon/012-mantileaf.png"
+        "svg": "assets/pokemon/012-mantileaf.svg"
       }
     }
   ],
