@@ -35,3 +35,13 @@ Drumlion is a **single-stage Fairy/Fighting** Pokémon: a shy little creature **
 ## #075 Porcelkuna — five Peranakan tile pattern forms
 
 Porcelkuna is a **single-stage Ghost/Fairy** Pokémon, not an evolution of Tilewisp. It is the spirit that takes the place of decorative Peranakan tile patterns in Singapore's Joo Chiat and Katong heritage houses. `data/porcelkuna.json` describes its Floral, Geometric, Porcelain, Sunburst and Vine forms; `assets/pokemon/porcelkuna-forms.png` contains five transparent 48×48 pixel-art frames derived from the approved artwork. The battle sprite renderer can display each form. Joo Chiat/Katong maps and wild encounter tables do not yet exist, so it cannot currently be encountered in the playable island prototype.
+
+## #017–#023 Granite, Hermit Crab and Pangolin families
+
+Three new Pulau Ubin-inspired families, seven species total. Their battle sprites are transparent 64×64 pixel-art frames in `assets/pokemon/granite-hermit-pangolin-sheet.png`; Pokédex entries and evolution rules are in `data/granite-hermit-pangolin.json`.
+
+- #017 Granibble (Rock) → #018 Granolith (Rock/Ground) at Lv. 16 → #019 Granititan (Rock/Ground) at Lv. 36
+- #020 Hermip → #021 Cragermit (both Water/Rock) at Lv. 22
+- #022 Panglet (Ground) → #023 Pangarmor (Ground/Steel) at Lv. 28
+
+Wild encounter tables now include Granite Quarry (rock tiles), Chek Jawa (sand tiles), and Ubin Forest (tall grass). Evolution now updates Pokémon typing when their type changes.

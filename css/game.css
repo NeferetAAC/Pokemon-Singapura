@@ -30,3 +30,6 @@
 
 /* Porcelkuna #075: five 48×48 Peranakan-tile pattern spirit forms, shown at 3×. */
 .battle-sprite.porcelkuna-sprite{width:144px;height:144px;background-image:url("../assets/pokemon/porcelkuna-forms.png");background-size:720px 144px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(125,159,172,.07)}
+
+/* 7 new Singapura species #017–#023: seven transparent 64×64 frames at 2×. */
+.battle-sprite.rockshore-sprite{width:128px;height:128px;background-image:url("../assets/pokemon/granite-hermit-pangolin-sheet.png");background-size:896px 128px;background-repeat:no-repeat;image-rendering:pixelated;background-color:rgba(128,128,112,.08)}

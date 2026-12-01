@@ -1,0 +1,162 @@
+{
+  "region": "Singapura",
+  "families": [
+    {
+      "key": "granite",
+      "name": "Granite family",
+      "habitat": "Granite Quarry, Pulau Ubin",
+      "species": [
+        {
+          "dex": 17,
+          "name": "Granibble",
+          "types": [
+            "Rock"
+          ],
+          "description": "A tiny granite creature with moss growing between its rocky plates.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 0,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": {
+            "level": 16,
+            "into": "Granolith"
+          }
+        },
+        {
+          "dex": 18,
+          "name": "Granolith",
+          "types": [
+            "Rock",
+            "Ground"
+          ],
+          "description": "Its granite shell thickens as it travels through quarry slopes.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 1,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": {
+            "level": 36,
+            "into": "Granititan"
+          }
+        },
+        {
+          "dex": 19,
+          "name": "Granititan",
+          "types": [
+            "Rock",
+            "Ground"
+          ],
+          "description": "An imposing granite guardian with enormous stone limbs and mossy shoulders.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 2,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": null
+        }
+      ]
+    },
+    {
+      "key": "hermit-crab",
+      "name": "Hermit crab family",
+      "habitat": "Chek Jawa, Pulau Ubin; Changi coast (future)",
+      "species": [
+        {
+          "dex": 20,
+          "name": "Hermip",
+          "types": [
+            "Water",
+            "Rock"
+          ],
+          "description": "An orange hermit crab that searches for sturdy shells along the shore.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 3,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": {
+            "level": 22,
+            "into": "Cragermit"
+          }
+        },
+        {
+          "dex": 21,
+          "name": "Cragermit",
+          "types": [
+            "Water",
+            "Rock"
+          ],
+          "description": "Its rugged shell is reinforced with coral, stones and moss.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 4,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": null
+        }
+      ]
+    },
+    {
+      "key": "pangolin",
+      "name": "Pangolin family",
+      "habitat": "Ubin Forest, Pulau Ubin; Bukit Timah (future)",
+      "species": [
+        {
+          "dex": 22,
+          "name": "Panglet",
+          "types": [
+            "Ground"
+          ],
+          "description": "A gentle young pangolin Pokémon protected by small golden scales.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 5,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": {
+            "level": 28,
+            "into": "Pangarmor"
+          }
+        },
+        {
+          "dex": 23,
+          "name": "Pangarmor",
+          "types": [
+            "Ground",
+            "Steel"
+          ],
+          "description": "Layered metallic scales create a protective shell over its strong body.",
+          "sprite": {
+            "sheet": "assets/pokemon/granite-hermit-pangolin-sheet.png",
+            "index": 6,
+            "frameWidth": 64,
+            "frameHeight": 64,
+            "displayWidth": 128,
+            "displayHeight": 128
+          },
+          "evolution": null
+        }
+      ]
+    }
+  ]
+}

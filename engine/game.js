@@ -70,6 +70,13 @@ const speciesData={
   Mynara:{type:["Normal","Flying"],sprite:1,sheet:"regional",evolvesAt:36,next:"Mynarch",dex:14},
   Mynarch:{type:["Dark","Flying"],sprite:2,sheet:"regional",dex:15},
   Zapupai:{type:["Electric"],sprite:3,sheet:"regional",dex:16},
+  Granibble:{type:["Rock"],sprite:0,sheet:"rockshore",evolvesAt:16,next:"Granolith",dex:17},
+  Granolith:{type:["Rock","Ground"],sprite:1,sheet:"rockshore",evolvesAt:36,next:"Granititan",dex:18},
+  Granititan:{type:["Rock","Ground"],sprite:2,sheet:"rockshore",dex:19},
+  Hermip:{type:["Water","Rock"],sprite:3,sheet:"rockshore",evolvesAt:22,next:"Cragermit",dex:20},
+  Cragermit:{type:["Water","Rock"],sprite:4,sheet:"rockshore",dex:21},
+  Panglet:{type:["Ground"],sprite:5,sheet:"rockshore",evolvesAt:28,next:"Pangarmor",dex:22},
+  Pangarmor:{type:["Ground","Steel"],sprite:6,sheet:"rockshore",dex:23},
   Drumlion:{type:["Fairy","Fighting"],sprite:0,sheet:"drumlion",dex:31,forms:["Red","Gold","Jade","Moonlit"]},
   Porcelkuna:{type:["Ghost","Fairy"],sprite:0,sheet:"porcelkuna",dex:75,forms:["Floral","Geometric","Porcelain","Sunburst","Vine"]}
 };
@@ -78,7 +85,7 @@ function addSprite(name,form="Red"){
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(species.sheet==="porcelkuna"){div.classList.add("porcelkuna-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" tile spirit sprite");}else if(species.sheet==="drumlion"){div.classList.add("drumlion-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" costume sprite");}else if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(species.sheet==="rockshore"){div.classList.add("rockshore-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(species.sheet==="porcelkuna"){div.classList.add("porcelkuna-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" tile spirit sprite");}else if(species.sheet==="drumlion"){div.classList.add("drumlion-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" costume sprite");}else if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){
@@ -86,10 +93,10 @@ function gainExperience(){
   p.level++;p.maxHp+=2;p.hp=p.maxHp;
   const form=speciesData[p.name];
   let evolved=false,previous=p.name;
-  if(form?.evolvesAt&&p.level>=form.evolvesAt){p.name=form.next;evolved=true}
+  if(form?.evolvesAt&&p.level>=form.evolvesAt){p.name=form.next;p.type=(speciesData[p.name]?.type||form.type).join("/");evolved=true}
   uiUpdate();save();
   show(evolved?"Evolution!":"Victory!",evolved?previous+" evolved into "+p.name+"!":p.name+" grew to level "+p.level+"!");
-  if(evolved)addSprite(p.name);
+  if(evolved)addSprite(p.name,p.form);
 }
 function randomWildEncounter(){
   const options=encounters[state.map]||encounters["default"]||[{species:"Leafling",weight:1,minLevel:3,maxLevel:3}];
@@ -134,7 +141,7 @@ function battle(gym=false){
   turn();
 }
 function checkExit(){for(const exit of current.exits||[]){if(state.x>=exit.x&&state.x<exit.x+(exit.w||1)&&state.y>=exit.y&&state.y<exit.y+(exit.h||1)){enter(exit.to,exit.spawn[0],exit.spawn[1]);return true}}return false}
-function tick(time){if(modal||!current)return;let delay=keys.has("Shift")?90:145;if(time-lastTick<delay)return;const direction=[["ArrowUp",0,-1],["w",0,-1],["ArrowDown",0,1],["s",0,1],["ArrowLeft",-1,0],["a",-1,0],["ArrowRight",1,0],["d",1,0]].find(([key])=>keys.has(key));if(!direction)return;lastTick=time;let nx=state.x+direction[1],ny=state.y+direction[2];if(passable(nx,ny)){state.x=nx;state.y=ny;step++;if(checkExit())return;if(tileAt(current,nx,ny)==="t"&&state.team.length){grassSteps++;if(grassSteps>=3&&Math.random()<0.24){grassSteps=0;battle(false)}}}}
+function tick(time){if(modal||!current)return;let delay=keys.has("Shift")?90:145;if(time-lastTick<delay)return;const direction=[["ArrowUp",0,-1],["w",0,-1],["ArrowDown",0,1],["s",0,1],["ArrowLeft",-1,0],["a",-1,0],["ArrowRight",1,0],["d",1,0]].find(([key])=>keys.has(key));if(!direction)return;lastTick=time;let nx=state.x+direction[1],ny=state.y+direction[2];if(passable(nx,ny)){state.x=nx;state.y=ny;step++;if(checkExit())return;const terrain=tileAt(current,nx,ny);const wildTerrain=terrain==="t"||(state.map==="granite-quarry"&&terrain==="r")||(state.map==="chek-jawa"&&terrain==="s");if(wildTerrain&&state.team.length){grassSteps++;if(grassSteps>=3&&Math.random()<0.24){grassSteps=0;battle(false)}}}}
 function bind(){document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(modal){if(e.key==="Escape"){close()}return}if(["e","E","Enter"," "].includes(e.key)){interact();return}keys.add(e.key.length===1?e.key.toLowerCase():e.key)});document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));document.getElementById("save").onclick=save;document.getElementById("reset").onclick=()=>show("New adventure?","Delete your saved progress and restart on Pulau Ubin?",[{label:"Restart",run:()=>{localStorage.removeItem("singapura-save-v1");location.reload()}},{label:"Cancel",run:()=>{}}]);window.addEventListener("blur",()=>keys.clear())}
 async function init(){try{await Promise.all(mapFiles.map(async id=>{let r=await fetch("maps/pulau-ubin/"+id+".json");if(!r.ok)throw new Error("Missing map "+id);let m=await r.json();maps[m.id]=m}));const response=await fetch("data/encounters.json");if(!response.ok)throw new Error("Missing encounter tables");encounters=await response.json();let saved=localStorage.getItem("singapura-save-v1");if(saved){try{state={...state,...JSON.parse(saved)}}catch{}}current=maps[state.map]||maps["ubin-village"];bind();uiUpdate();requestAnimationFrame(draw);setInterval(()=>tick(performance.now()),30);if(!saved)show("Welcome to Pulau Ubin","Choose your trainer to begin exploring our Singapura region.",[{label:"Male trainer",run:()=>{state.gender="boy";toast("Explore Ubin Village and visit the professor.")}},{label:"Female trainer",run:()=>{state.gender="girl";toast("Explore Ubin Village and visit the professor.")}}]);}catch(e){document.getElementById("hint").textContent="Loading error: "+e.message+" — run through a local web server or GitHub Pages.";console.error(e)}}
 init();

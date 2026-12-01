@@ -42,19 +42,19 @@
   "ubin-forest": [
     {
       "species": "Leafling",
-      "weight": 50,
+      "weight": 35,
       "minLevel": 3,
       "maxLevel": 6
     },
     {
       "species": "Mynip",
-      "weight": 25,
+      "weight": 20,
       "minLevel": 3,
       "maxLevel": 5
     },
     {
       "species": "Leafraider",
-      "weight": 15,
+      "weight": 10,
       "minLevel": 5,
       "maxLevel": 7
     },
@@ -63,6 +63,12 @@
       "weight": 10,
       "minLevel": 4,
       "maxLevel": 6
+    },
+    {
+      "species": "Panglet",
+      "weight": 25,
+      "minLevel": 4,
+      "maxLevel": 7
     }
   ],
   "route-02": [
@@ -115,6 +121,12 @@
       "weight": 10,
       "minLevel": 5,
       "maxLevel": 7
+    },
+    {
+      "species": "Panglet",
+      "weight": 12,
+      "minLevel": 5,
+      "maxLevel": 8
     }
   ],
   "route-04": [
@@ -155,6 +167,52 @@
       "weight": 15,
       "minLevel": 5,
       "maxLevel": 7
+    }
+  ],
+  "granite-quarry": [
+    {
+      "species": "Granibble",
+      "weight": 68,
+      "minLevel": 4,
+      "maxLevel": 8
+    },
+    {
+      "species": "Granolith",
+      "weight": 10,
+      "minLevel": 10,
+      "maxLevel": 13
+    },
+    {
+      "species": "Panglet",
+      "weight": 12,
+      "minLevel": 5,
+      "maxLevel": 8
+    },
+    {
+      "species": "Leafling",
+      "weight": 10,
+      "minLevel": 4,
+      "maxLevel": 7
+    }
+  ],
+  "chek-jawa": [
+    {
+      "species": "Hermip",
+      "weight": 75,
+      "minLevel": 4,
+      "maxLevel": 8
+    },
+    {
+      "species": "Panglet",
+      "weight": 10,
+      "minLevel": 4,
+      "maxLevel": 6
+    },
+    {
+      "species": "Leafling",
+      "weight": 15,
+      "minLevel": 3,
+      "maxLevel": 6
     }
   ]
 }
