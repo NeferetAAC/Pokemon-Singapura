@@ -70,14 +70,15 @@ const speciesData={
   Mynara:{type:["Normal","Flying"],sprite:1,sheet:"regional",evolvesAt:36,next:"Mynarch",dex:14},
   Mynarch:{type:["Dark","Flying"],sprite:2,sheet:"regional",dex:15},
   Zapupai:{type:["Electric"],sprite:3,sheet:"regional",dex:16},
-  Drumlion:{type:["Fairy","Fighting"],sprite:0,sheet:"drumlion",dex:31,forms:["Red","Gold","Jade","Moonlit"]}
+  Drumlion:{type:["Fairy","Fighting"],sprite:0,sheet:"drumlion",dex:31,forms:["Red","Gold","Jade","Moonlit"]},
+  Porcelkuna:{type:["Ghost","Fairy"],sprite:0,sheet:"porcelkuna",dex:75,forms:["Floral","Geometric","Porcelain","Sunburst","Vine"]}
 };
 function addSprite(name,form="Red"){
   const species=speciesData[name];if(!species)return;
   const win=dialog.querySelector(".window");if(!win)return;
   const div=document.createElement("div");div.className="battle-sprite";div.setAttribute("role","img");
   div.setAttribute("aria-label",name+" battle sprite");
-  if(species.sheet==="drumlion"){div.classList.add("drumlion-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" costume sprite");}else if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
+  if(species.sheet==="porcelkuna"){div.classList.add("porcelkuna-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" tile spirit sprite");}else if(species.sheet==="drumlion"){div.classList.add("drumlion-sprite");const index=Math.max(0,species.forms.indexOf(form));div.style.backgroundPosition=(-index*144)+"px 0px";div.setAttribute("aria-label",name+" "+form+" costume sprite");}else if(species.sheet==="regional"){div.classList.add("regional-sprite");div.style.backgroundPosition=(-species.sprite*128)+"px 0px";}else if(["geckip","embcub","otterip"].includes(species.sheet)){div.classList.add(species.sheet==="geckip"?"gecko-sprite":species.sheet==="embcub"?"embcub-sprite":"otterip-sprite");div.style.backgroundPosition=(-species.sprite*144)+"px 0px";}else{div.style.backgroundPosition=(-species.sprite*176)+"px 0px";}
   win.querySelector("h2").after(div);
 }
 function gainExperience(){

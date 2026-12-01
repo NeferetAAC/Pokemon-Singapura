@@ -1,0 +1,63 @@
+{
+  "region": "Singapura",
+  "dex": 75,
+  "name": "Porcelkuna",
+  "category": "Pattern Spirit Pokémon",
+  "types": [
+    "Ghost",
+    "Fairy"
+  ],
+  "evolution": null,
+  "stage": "single",
+  "description": "A little spirit dwelling in the floral and geometric patterns of heritage tiles. It quietly replaces tile motifs with its own likeness and drifts out when someone notices.",
+  "inspiration": "Peranakan decorative ceramic tiles found around Joo Chiat and Katong, Singapore",
+  "habitats": [
+    "Joo Chiat",
+    "Katong",
+    "Heritage shophouses"
+  ],
+  "sprite": {
+    "sheet": "assets/pokemon/porcelkuna-forms.png",
+    "frameWidth": 48,
+    "frameHeight": 48,
+    "displayWidth": 144,
+    "displayHeight": 144
+  },
+  "forms": [
+    {
+      "id": "floral",
+      "name": "Floral",
+      "spriteIndex": 0,
+      "pattern": "Pink hibiscus-like flowers and curved vines",
+      "rarity": "common"
+    },
+    {
+      "id": "geometric",
+      "name": "Geometric",
+      "spriteIndex": 1,
+      "pattern": "Teal and gold symmetrical star tiles",
+      "rarity": "uncommon"
+    },
+    {
+      "id": "porcelain",
+      "name": "Porcelain",
+      "spriteIndex": 2,
+      "pattern": "Blue-and-white ceramic floral tiles",
+      "rarity": "uncommon"
+    },
+    {
+      "id": "sunburst",
+      "name": "Sunburst",
+      "spriteIndex": 3,
+      "pattern": "Orange and coral radiating petals",
+      "rarity": "rare"
+    },
+    {
+      "id": "vine",
+      "name": "Vine",
+      "spriteIndex": 4,
+      "pattern": "Green scrollwork with cream floral medallions",
+      "rarity": "rare"
+    }
+  ]
+}

@@ -31,3 +31,7 @@ The art and creatures here are concept/prototype content. Pokémon and related n
 ## #031 Drumlion — lion-dance costume Pokémon
 
 Drumlion is a **single-stage Fairy/Fighting** Pokémon: a shy little creature **wearing** a lion-dance head and costume, not the costume itself. Its four alternate costumes use one transparent sprite sheet (`assets/pokemon/drumlion-forms.png`): Red (standard), Gold (uncommon), Jade (rare) and Moonlit (special). See `data/drumlion.json` for form details. Form labels persist on caught Pokémon, and the sprite renderer supports them. `data/chinatown-encounters-future.json` defines **planned** Chinatown rarity and Moonlit's festival flag; Chinatown and its festival event have not yet been built, so those encounters are not yet active.
+
+## #075 Porcelkuna — five Peranakan tile pattern forms
+
+Porcelkuna is a **single-stage Ghost/Fairy** Pokémon, not an evolution of Tilewisp. It is the spirit that takes the place of decorative Peranakan tile patterns in Singapore's Joo Chiat and Katong heritage houses. `data/porcelkuna.json` describes its Floral, Geometric, Porcelain, Sunburst and Vine forms; `assets/pokemon/porcelkuna-forms.png` contains five transparent 48×48 pixel-art frames derived from the approved artwork. The battle sprite renderer can display each form. Joo Chiat/Katong maps and wild encounter tables do not yet exist, so it cannot currently be encountered in the playable island prototype.
